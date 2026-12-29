@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masters League – Teaser Posts Preview</title>
+<meta name="claude:search" content="A presentation page by Brain agency showing the Masters League teaser campaign inside a phone mockup on an orange background. The phone shows a social profile grid of 15 posts; tapping a post opens it and you swipe through all of its design options. Social feed mockup, campaign preview.">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource-variable/rubik/index.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#E46610;--ink:#111;--navy:#050D36;--gold:#E3C58D}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--orange);color:var(--ink);font-family:'Rubik Variable',Rubik,Arial,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.brand{width:var(--bw,96px);display:flex;flex-direction:column;align-items:stretch;gap:7px;margin-bottom:16px;flex:none}
+.brand img{width:100%;height:auto;display:block}
+.brand p{font-size:7.5px;font-weight:700;white-space:nowrap;text-align:center;line-height:1}
+.stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.wrap{width:calc(414px*var(--s,1));height:calc(868px*var(--s,1));position:relative}
+.phone{width:414px;height:868px;transform:scale(var(--s,1));transform-origin:top left;background:#0b0b0d;border-radius:62px;padding:12px;box-shadow:0 0 0 2px #2a2a2e,0 0 0 5px #0b0b0d,0 50px 90px rgba(70,25,0,.5),0 18px 30px rgba(70,25,0,.35);position:absolute;top:0;left:0}
+.phone::before{content:"";position:absolute;top:24px;left:50%;width:112px;height:32px;margin-left:-56px;background:#000;border-radius:20px;z-index:5}
+.screen{width:390px;height:844px;border-radius:50px;overflow:hidden;background:#fff;position:relative;direction:ltr}
+.status{height:54px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 34px 8px;font-size:15px;font-weight:700}
+.status span:last-child{font-size:12px;letter-spacing:.06em}
+.view{position:absolute;top:54px;left:0;right:0;bottom:0;overflow-y:auto;scrollbar-width:none;background:#fff}
+.view::-webkit-scrollbar{display:none}
+.top{display:flex;align-items:center;justify-content:space-between;padding:8px 16px 10px;font-weight:700;font-size:19px}
+.top small{font-size:22px;font-weight:400}
+.prof{display:flex;align-items:center;gap:22px;padding:6px 16px 0}
+.ava{width:84px;height:84px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--gold)}
+.ava img{width:58px}
+.stats{display:flex;flex:1;justify-content:space-around;text-align:center}
+.stats b{display:block;font-size:17px}.stats span{font-size:13px}
+.bio{padding:12px 16px 0;font-size:14px;line-height:1.45}
+.bio b{display:block}.bio p{direction:rtl;text-align:left}
+.btns{display:flex;gap:6px;padding:14px 16px}
+.btns div{flex:1;text-align:center;padding:8px;border-radius:9px;font-size:14px;font-weight:700;background:#efefef}
+.btns div:first-child{background:var(--navy);color:#fff}
+.tabs{display:flex;border-top:1px solid #e3e3e3}
+.tabs div{flex:1;text-align:center;padding:11px 0;font-size:12px;font-weight:700;letter-spacing:.12em;color:#999}
+.tabs div:first-child{color:#111;border-bottom:2px solid #111}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.grid button{border:0;padding:0;background:#ddd;aspect-ratio:4/5;position:relative;cursor:pointer;overflow:hidden;font:inherit}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.grid i{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.6);color:#fff;font-style:normal;font-size:11px;font-weight:700;padding:2px 7px;border-radius:10px}
+.grid em{position:absolute;left:6px;bottom:6px;color:#fff;font-style:normal;font-size:11px;font-weight:700;text-shadow:0 1px 4px #000}
+#post{display:none;background:#fff}
+#post.on{display:block}
+.ph{display:flex;align-items:center;gap:12px;padding:8px 12px 10px;position:sticky;top:0;background:#fff;z-index:2}
+.ph button,.nav button{border:0;background:none;font:inherit;cursor:pointer}
+.ph .back{display:flex;align-items:center;gap:5px;height:34px;padding:0 13px 0 9px;border-radius:17px;background:var(--navy);color:#fff;font-size:13px;font-weight:700;flex:none}
+.ph .back i{font-style:normal;font-size:21px;line-height:1;margin-top:-3px}
+.ph .mini{width:34px;height:34px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center}
+.ph .mini img{width:23px}
+.ph b{font-size:14px;display:block}.ph span{font-size:12px;color:#666;direction:rtl;display:block;text-align:left}
+.ph .back span{color:#fff;font-size:13px;display:inline}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#000}
+.car::-webkit-scrollbar{display:none}
+.car img{flex:none;width:390px;height:487.5px;object-fit:cover;scroll-snap-align:center;display:block}
+.carbox{position:relative}
+.count{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:12px}
+.nav button{position:absolute;top:50%;margin-top:-17px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);font-size:18px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.nav .p{left:8px}.nav .n{right:8px}
+.dots{display:flex;justify-content:center;gap:5px;padding:10px 16px 2px;flex-wrap:wrap}
+.dots i{width:6px;height:6px;border-radius:50%;background:#cfcfcf}.dots i.on{background:var(--orange)}
+.cap{padding:10px 16px 6px;font-size:15px;line-height:1.5;direction:rtl;text-align:right}
+.cap b{font-weight:700}
+.cap small{display:block;color:#777;font-size:12.5px;margin-top:2px}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:8px 16px 28px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:none;width:58px;height:72px;padding:0;border:2px solid transparent;border-radius:7px;overflow:hidden;background:#ddd;cursor:pointer}
+.strip button.on{border-color:var(--orange)}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.powered{margin-top:30px;font-size:9.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;flex:none;opacity:.9}
+.powered b{font-weight:800}
+@media (max-width:560px),(max-height:720px){:root{--bw:86px}.brand{margin-bottom:12px;gap:6px}.brand p{font-size:6.8px}.powered{margin-top:22px;font-size:8.5px}}
+</style>
+</head>
+<body>
+<div class="stage">
+ <div class="brand"><img src="brain_stacked.png" alt="Brain"><p id="slog">STOP BEING EMOTIONAL</p></div>
+ <div class="wrap"><div class="phone"><div class="screen">
+  <div class="status"><span>9:41</span><span>5G ▮▮▮</span></div>
+  <div class="view" id="home">
+   <div class="top"><span>mastersleague</span><small>☰</small></div>
+   <div class="prof"><div class="ava"><img src="ml_logo.png" alt="Masters League"></div>
+    <div class="stats"><div><b>15</b><span>posts</span></div><div><b id="nopt">0</b><span>designs</span></div><div><b>2027</b><span>Ramadan</span></div></div></div>
+   <div class="bio"><b>Masters League</b><p>بطولة الشركات الرمضانية · الأرينا الكويت<br>13 – 19 فبراير 2027 · اللعبة تغيرت</p></div>
+   <div class="btns"><div>Follow</div><div>Message</div></div>
+   <div class="tabs"><div>POSTS</div><div>REELS</div><div>TAGGED</div></div>
+   <div class="grid" id="grid"></div>
+  </div>
+  <div class="view" id="post">
+   <div class="ph"><button class="back" id="back" aria-label="رجوع للحساب"><svg width="9" height="15" viewBox="0 0 9 15" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 1.5l-6 6 6 6"/></svg><span>رجوع</span></button><div class="mini"><img src="ml_logo.png" alt=""></div><div><b>mastersleague</b><span id="ptitle"></span></div></div>
+   <div class="carbox"><div class="car" id="car"></div><div class="count" id="count"></div>
+    <div class="nav"><button class="p" id="prev" aria-label="Previous">‹</button><button class="n" id="next" aria-label="Next">›</button></div></div>
+   <div class="dots" id="dots"></div>
+   <div class="cap"><b id="ctitle"></b><small id="csub"></small></div>
+   <div class="strip" id="strip"></div>
+  </div>
+ </div></div></div>
+ <p class="powered">Powered by <b>Brain Agency</b></p>
+</div>
+<script>
+const POSTS=[{"n": 1, "name": "اللعبة تغيرت", "items": [{"t": "أوبشن 1 · تصميم الكاس حوالين الأرينا", "src": "img/p01_cup1.jpg"}, {"t": "أوبشن 2 · جناحات الكاس", "src": "img/p01_cup2.jpg"}, {"t": "أوبشن 6 · الكلمتين فوق بعض", "src": "img/p01_f2c.jpg"}, {"t": "أوبشن 5 · الكلمتين فوق بعض", "src": "img/p01_f1c.jpg"}, {"t": "قديم · أوبشن A", "src": "img/o_22a50116.jpg"}, {"t": "قديم · أوبشن B", "src": "img/o_638d94d7.jpg"}, {"t": "قديم · تعديل 1", "src": "img/o_32178f91.jpg"}, {"t": "قديم · تعديل 2", "src": "img/o_4be0d8fe.jpg"}, {"t": "قديم · مجمع 360 (1)", "src": "img/o_d6de6de6.jpg"}, {"t": "قديم · مجمع 360 (2)", "src": "img/o_5ac13c38.jpg"}], "cover": "th/01.jpg"}, {"n": 2, "name": "لأول مرة في الكويت", "items": [{"t": "فكرة أ · لوحة الشارع", "src": "img/p02_a.jpg"}, {"t": "فكرة ب · قميص رقم 1", "src": "img/p02_b.jpg"}, {"t": "فكرة ج · أبراج الكويت", "src": "img/p02_c.jpg"}, {"t": "قديم · أوبشن A", "src": "img/o_adb4720c.jpg"}, {"t": "قديم · أوبشن B", "src": "img/o_35840c25.jpg"}, {"t": "قديم · أوبشن C", "src": "img/o_878553e0.jpg"}, {"t": "قديم · أوبشن D", "src": "img/o_04eea571.jpg"}, {"t": "قديم · تعديل D (مجمع 360)", "src": "img/o_70910b67.jpg"}], "cover": "th/02.jpg"}, {"n": 3, "name": "لمنو بيكون هالكاس؟", "items": [{"t": "أوبشن A", "src": "img/o_474107e1.jpg"}, {"t": "أوبشن B", "src": "img/o_47f901d6.jpg"}, {"t": "أوبشن C", "src": "img/o_35e6137c.jpg"}, {"t": "أوبشن D", "src": "img/o_2bae37b6.jpg"}], "cover": "th/03.jpg"}, {"n": 4, "name": "7 ليالي من الحماس", "items": [{"t": "أوبشن A1", "src": "img/o_1f2464b6.jpg"}, {"t": "أوبشن A2", "src": "img/o_0eb32285.jpg"}, {"t": "أوبشن B1", "src": "img/o_a105236b.jpg"}, {"t": "أوبشن B2", "src": "img/o_f30a7d37.jpg"}], "cover": "th/04.jpg"}, {"n": 5, "name": "160 لاعب... والهدف واحد", "items": [{"t": "أوبشن A", "src": "img/o_cb2c49e1.jpg"}, {"t": "أوبشن B1", "src": "img/o_6b32d023.jpg"}, {"t": "أوبشن B2", "src": "img/o_fb0976c1.jpg"}, {"t": "أوبشن C1", "src": "img/o_bdcb724e.jpg"}, {"t": "أوبشن C2", "src": "img/o_57d9f5cf.jpg"}, {"t": "تعديل C2", "src": "img/o_9e03abe5.jpg"}, {"t": "أوبشن D", "src": "img/o_6a3e98ed.jpg"}], "cover": "th/05.jpg"}, {"n": 6, "name": "هذا مكانك هالرمضان", "items": [{"t": "أوبشن A1", "src": "img/o_4baa6f6e.jpg"}, {"t": "أوبشن A2", "src": "img/o_64dde294.jpg"}, {"t": "أوبشن B1", "src": "img/o_4b79d086.jpg"}, {"t": "أوبشن B2", "src": "img/o_9e5f2ff4.jpg"}, {"t": "أوبشن C1", "src": "img/o_d1cba9d1.jpg"}, {"t": "أوبشن C2", "src": "img/o_7ac87249.jpg"}, {"t": "أوبشن D1", "src": "img/o_f735a947.jpg"}, {"t": "أوبشن D2", "src": "img/o_bd480b7f.jpg"}, {"t": "تعديل A2 (كراسي الأرينا)", "src": "img/o_50de3478.jpg"}, {"t": "تعديل D1 (جوه الأرينا)", "src": "img/o_1f9d0b09.jpg"}], "cover": "th/06.jpg"}, {"n": 7, "name": "هالمرة... الأرينا ملعب", "items": [{"t": "أوبشن A", "src": "img/o_023890ec.jpg"}, {"t": "أوبشن B", "src": "img/o_d984a566.jpg"}], "cover": "th/07.jpg"}, {"n": 8, "name": "الكويت على موعد", "items": [{"t": "سلايد 1 · «لمحتوه؟»", "src": "img/08_s1.jpg"}, {"t": "سلايد 2 · «وهني بعد؟»", "src": "img/08_s2.jpg"}, {"t": "سلايد 3 · «الكويت على موعد مع لعبة غير»", "src": "img/08_s3.jpg"}], "cover": "th/08.jpg"}, {"n": 9, "name": "مو بس كرة", "items": [{"t": "سلايد 1 · أوبشن أ · الكورة من الأرض", "src": "img/09_1a.jpg"}, {"t": "سلايد 1 · أوبشن ب · التاكل من الجنب", "src": "img/09_1b.jpg"}, {"t": "سلايد 1 · أوبشن أ · تعديل (كلام أكبر واللوجو في النص)", "src": "img/09_1a2.jpg"}, {"t": "سلايد 1 · أوبشن ج · أقرب للرجول والكورة", "src": "img/09_1c.jpg"}, {"t": "سلايد 2 · أوبشن أ · دراعين على ترابيزة اللاعيبة", "src": "img/09_2a.jpg"}, {"t": "سلايد 2 · أوبشن ب · الدراع بين أغراض الفريق", "src": "img/09_2b.jpg"}, {"t": "سلايد 2 · أوبشن ب · تعديل (الدراع على التيشيرت والجزمة على الأرض)", "src": "img/09_2b2.jpg"}, {"t": "سلايد 2 · أوبشن د · كاميرا على صدر اللاعب", "src": "img/09_2d.jpg"}, {"t": "سلايد 2 · أوبشن هـ · الدراع قريب على الترابيزة", "src": "img/09_2e.jpg"}, {"t": "سلايد 3 · أوبشن أ · العيلة من قدام بكاميرا واطية", "src": "img/09_3a.jpg"}, {"t": "سلايد 3 · أوبشن ب · العيلة من الجنب باصين على الملعب", "src": "img/09_3b.jpg"}, {"t": "سلايد 4 · البنتين وأخوهم بيلعبوا واللعبة مستخبية", "src": "img/09_4a.jpg"}, {"t": "سلايد 4 · أوبشن ب · تعديل (ناس متنوعة، الإيد بره الكادر، نور أبيض ودهبي)", "src": "img/09_4c.jpg"}, {"t": "سلايد 4 · أوبشن ب · زووم", "src": "img/09_4d.jpg"}], "cover": "th/09.jpg"}, {"n": 10, "name": "وين سهرتكم هالرمضان؟", "items": [{"t": "أوبشن أ · التلات بنات في المول وواحدة بتحجز", "src": "img/10_a.jpg"}, {"t": "أوبشن ب · البنات من الجنب في المدرج وواحدة بتصور", "src": "img/10_b.jpg"}, {"t": "أوبشن أ · تعديل (الأخت الصغيرة بملامح عربية)", "src": "img/10_a2.jpg"}, {"t": "أوبشن ب · تعديل (الأخت الصغيرة بملامح عربية)", "src": "img/10_b2.jpg"}], "cover": "th/10.jpg"}, {"n": 11, "name": "خلف الكواليس", "items": [{"t": "سلايد 1 · «قاعدين نجهز لكم شي غير»", "src": "img/11_1.jpg"}, {"t": "سلايد 2 · من غير نص · تثبيت الشبك", "src": "img/11_2.jpg"}, {"t": "سلايد 3 · من غير نص · أول لمعة إضاءة", "src": "img/11_3.jpg"}, {"t": "سلايد 4 · «اللعبة تغيرت»", "src": "img/11_4.jpg"}, {"t": "سلايد 1 · تعديل (عمال مختلفين وإضاءة المكان منورة)", "src": "img/11_1b.jpg"}], "cover": "th/11.jpg"}, {"n": 12, "name": "مشوار الكاس", "items": [{"t": "سلايد 1 · لعيب بيجري ببلر الحركة", "src": "img/12_1e2.jpg"}, {"t": "سلايد 1 · أوبشن 2 · اللعيب والفرق حواليه بيجروا", "src": "img/12_1f2.jpg"}, {"t": "سلايد 2 · «4 مجموعات»", "src": "img/12_2e.jpg"}, {"t": "سلايد 3 · «31 مباراة»", "src": "img/12_3.jpg"}, {"t": "سلايد 3 · «31 مباراة» · دراماتيك", "src": "img/12_3b.jpg"}, {"t": "سلايد 4 · أوبشن ج · الفريق ورا الكاس", "src": "img/12_4c.jpg"}], "cover": "th/12.jpg"}, {"n": 13, "name": "الكروت السرية", "items": [{"t": "سلايد 1 · «مو كل كرت يطلعه الحكم»", "src": "img/13_1e.jpg"}, {"t": "سلايد 2 · «هالمرة... الكرت بيد الفريق»", "src": "img/13_2e.jpg"}, {"t": "سلايد 3 · التسليم للحكم", "src": "img/13_3e.jpg"}, {"t": "سلايد 4 · «اللعبة تغيرت»", "src": "img/13_4f.jpg"}], "cover": "th/13.jpg"}, {"n": 14, "name": "شنو ياب البلايستيشن للملعب؟", "items": [{"t": "«شنو ياب البلايستيشن للملعب؟»", "src": "img/14.jpg"}, {"t": "أوبشن 2 · زاوية من فوق", "src": "img/14b.jpg"}], "cover": "th/14.jpg"}, {"n": 15, "name": "واحد ضد واحد", "items": [{"t": "سلايد 1 · ملعب خماسي حقيقي جوه الأرينا", "src": "img/15_1r.jpg"}, {"t": "سلايد 2 · «اثنين ضد اثنين»", "src": "img/15_2r.jpg"}, {"t": "سلايد 3 · «والعدد يزيد كل دقيقة» · 4 ضد 4", "src": "img/15_3r.jpg"}, {"t": "سلايد 4 · «اللعبة تغيرت» · 6 ضد 6", "src": "img/15_4r.jpg"}], "cover": "th/15.jpg"}];
+const $=i=>document.getElementById(i);
+function fit(){const sl=$('slog'),br=sl.parentNode;sl.style.letterSpacing='0px';const n=sl.textContent.length;const sp=(br.clientWidth-sl.scrollWidth)/(n-1);sl.style.letterSpacing=sp+'px';sl.style.marginRight=(-sp)+'px';
+ const pw=document.querySelector('.powered');const used=br.offsetHeight+parseFloat(getComputedStyle(br).marginBottom)+pw.offsetHeight+parseFloat(getComputedStyle(pw).marginTop);
+ const availH=innerHeight-used-44,availW=innerWidth-36;
+ document.documentElement.style.setProperty('--s',Math.min(1,availH/868,availW/414).toFixed(4));}
+addEventListener('resize',fit);fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+$('nopt').textContent=POSTS.reduce((a,p)=>a+p.items.length,0);
+const grid=$('grid');
+POSTS.forEach((p,i)=>{const b=document.createElement('button');b.innerHTML='<img loading="lazy" src="'+p.cover+'" alt=""><i>'+p.items.length+'</i><em>'+String(p.n).padStart(2,'0')+'</em>';
+ b.setAttribute('aria-label','Post '+p.n);b.onclick=()=>openPost(i);grid.appendChild(b);});
+let cur=null,idx=0;const car=$('car');
+function openPost(i){cur=POSTS[i];idx=0;$('ptitle').textContent='بوست '+String(cur.n).padStart(2,'0')+' · '+cur.name;
+ car.innerHTML='';$('dots').innerHTML='';$('strip').innerHTML='';
+ cur.items.forEach((it,k)=>{const im=document.createElement('img');im.src=it.src;im.alt=it.t;im.loading=k<2?'eager':'lazy';car.appendChild(im);
+  $('dots').appendChild(document.createElement('i'));
+  const t=document.createElement('button');t.innerHTML='<img loading="lazy" src="'+it.src+'" alt="">';t.onclick=()=>go(k);$('strip').appendChild(t);});
+ $('home').style.display='none';$('post').classList.add('on');$('post').scrollTop=0;car.scrollLeft=0;paint();}
+function paint(){[...$('dots').children].forEach((d,k)=>d.classList.toggle('on',k===idx));
+ [...$('strip').children].forEach((d,k)=>d.classList.toggle('on',k===idx));
+ $('count').textContent=(idx+1)+' / '+cur.items.length;$('ctitle').textContent=cur.items[idx].t;
+ $('csub').textContent=cur.items.length+' أوبشن في البوست ده · اسحب يمين أو شمال';
+ $('prev').style.display=idx>0?'':'none';$('next').style.display=idx<cur.items.length-1?'':'none';}
+function go(k){if(!cur)return;idx=Math.max(0,Math.min(cur.items.length-1,k));car.scrollTo({left:idx*390,behavior:'smooth'});paint();}
+car.addEventListener('scroll',()=>{const k=Math.round(car.scrollLeft/390);if(cur&&k!==idx&&k>=0&&k<cur.items.length){idx=k;paint();}});
+$('prev').onclick=()=>go(idx-1);$('next').onclick=()=>go(idx+1);
+$('back').onclick=()=>{$('post').classList.remove('on');$('home').style.display='';cur=null;};
+addEventListener('keydown',e=>{if(!cur)return;if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1);if(e.key==='Escape')$('back').click();});
+</script>
+</body>
+</html>
