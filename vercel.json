@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/:path*",
+      "destination": "https://masters-league-calendar.roaai.chatgpt.site/:path*"
+    }
+  ]
+}
